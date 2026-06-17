@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.emely.tienda.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <Label text="Nombre del producto:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Precio del producto:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtPrecio" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Cantidad en stock:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtStock" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <HBox spacing="10.0">
+        <Button text="Guardar" onAction="#guardar"/>
+        <Button text="Mostrar" onAction="#mostrar"/>
+        <Button text="Limpiar" onAction="#limpiar"/>
+        <Button text="Salir" onAction="#salir"/>
+    </HBox>
+
+    <Label fx:id="lblMsg" text="Estado del sistema..." textFill="#666666"/>
+
+    <TableView fx:id="tblProductos" prefHeight="220.0" prefWidth="420.0">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="ID"/>
+            <TableColumn fx:id="colNombre" prefWidth="150.0" text="Nombre"/>
+            <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio"/>
+            <TableColumn fx:id="colStock" prefWidth="100.0" text="Stock"/>
+        </columns>
+    </TableView>
+</VBox>
